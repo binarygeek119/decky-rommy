@@ -2,7 +2,7 @@ async function loadConfig() {
   const grid = document.getElementById('grid');
   const status = document.getElementById('status');
   try {
-    const res = await fetch('/api/config');
+    const res = await fetch('./config.json', { cache: 'no-store' });
     const data = await res.json();
     const url = (data.url || '').trim();
     const name = (data.name || 'RomM').trim();
