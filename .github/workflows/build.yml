@@ -1,0 +1,115 @@
+name: Build Decky RomM Plugin
+
+on:
+  push:
+    branches: ["*"]
+    tags:
+      - "v*"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Syntax check (Python)
+        run: python -m py_compile main.py settings.py romm/server.py
+
+      - name: Prepare package
+        run: |
+          set -euo pipefail
+          mkdir -p package/decky-rommy
+          cp plugin.json main.py settings.py package/decky-rommy/
+          cp -r romm package/decky-rommy/romm
+          [ -f README.md ] && cp README.md package/decky-rommy/ || true
+          [ -f LICENSE ] && cp LICENSE package/decky-rommy/ || true
+          [ -d assets ] && cp -r assets package/decky-rommy/assets || true
+          [ -d defaults ] && cp -r defaults package/decky-rommy/defaults || true
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: decky-rommy
+          path: package/decky-rommy
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: decky-rommy
+          path: decky-rommy
+
+      - name: Create distribution zip
+        run: |
+          mkdir -p package/decky-rommy
+          cp -r decky-rommy/* package/decky-rommy/
+          cd package
+          zip -r "../decky-rommy-${{ github.ref_name }}.zip" decky-rommy
+
+      - name: Build release notes
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PREV=$(git tag --sort=-v:refname | grep -E '^v' | grep -v "^${TAG}$" | head -n 1 || true)
+          echo "prev=${PREV}" >> $GITHUB_OUTPUT
+          {
+            echo "## Decky RomM ${TAG}"
+            echo ""
+            echo "Decky plugin for RomM - browse and manage your ROM library from Steam Deck."
+            echo ""
+            echo "### Install (Decky: Install from ZIP)"
+            printf '1. Download `%s` from the Assets below.\n' "decky-rommy-${TAG}.zip"
+            echo "2. In Decky Loader: Settings/Developer -> Install Plugin from ZIP."
+            echo "3. Restart plugin loader / Steam if needed."
+            echo ""
+            echo "### Manual install (SSH)"
+            echo '```bash'
+            echo "cd /tmp"
+            echo "curl -L -o decky-rommy.zip https://github.com/binarygeek119/decky-rommy/releases/download/${TAG}/decky-rommy-${TAG}.zip"
+            echo "sudo rm -rf /home/deck/homebrew/plugins/decky-rommy"
+            echo "sudo unzip -o decky-rommy.zip -d /home/deck/homebrew/plugins"
+            echo "sudo systemctl restart plugin_loader.service"
+            echo '```'
+            echo ""
+            echo "### Changes"
+            if [ -n "$PREV" ]; then
+              git log --pretty=format:'- %s' "${PREV}..HEAD" || true
+            else
+              git log --pretty=format:'- %s' -n 20 || true
+            fi
+            echo ""
+          } > RELEASE_NOTES.md
+          echo "body_path=RELEASE_NOTES.md" >> $GITHUB_OUTPUT
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: decky-rommy-${{ github.ref_name }}.zip
+          body_path: RELEASE_NOTES.md
+          generate_release_notes: false
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}

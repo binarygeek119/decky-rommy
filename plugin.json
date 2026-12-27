@@ -1,0 +1,15 @@
+{
+  "name": "decky-rommy",
+  "author": "binarygeek119",
+  "flags": [],
+  "publish": {
+    "tags": [
+      "romm",
+      "roms",
+      "emulation",
+      "games"
+    ],
+    "description": "A Decky plugin for RomM - browse and manage your ROM library from Steam Deck",
+    "image": "https://opengraph.githubassets.com/1/binarygeek119/decky-rommy"
+  }
+}
