@@ -51,7 +51,8 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
         await refresh();
       }
     } else {
-      setStatus(((res.result as any)?.error) || "Failed to save.");
+      const err = (res.result as any)?.error || (res as any)?.error || JSON.stringify(res);
+      setStatus(`Failed to save: ${err}`);
     }
   };
 
