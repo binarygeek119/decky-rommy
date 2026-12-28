@@ -59,11 +59,17 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
   const syncSite = async () => {
     setStatus("Syncing site...");
     const res = await serverAPI.callPluginMethod<{}, any>("sync_site", {});
-    if (res.success && (res.result as any)?.success) {
-      setStatus("Site synced.");
-      await refresh();
+    if (res.success) {
+      const r = (res.result as any) || {};
+      if (r.success === false) {
+        setStatus(r.error || "Failed to sync site.");
+      } else {
+        setStatus("Site synced.");
+        await refresh();
+      }
     } else {
-      setStatus((res.result as any)?.error || "Failed to sync site.");
+      const err = (res.result as any)?.error || (res as any)?.error || JSON.stringify(res);
+      setStatus(`Failed to sync site: ${err}`);
     }
   };
 
