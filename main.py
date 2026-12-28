@@ -47,60 +47,65 @@ def _site_source_dir():
     return os.path.join(decky_plugin.DECKY_PLUGIN_DIR, "romm")
 
 
+def _romm_config():
+    return {
+        "url": (settingManagers["romm"].getSetting("url", "") or "").strip(),
+        "name": (settingManagers["romm"].getSetting("name", "RomM") or "RomM").strip() or "RomM",
+    }
+
+
+def _site_url():
+    base = (settingManagers["settings"].getSetting("web_server_url", DEFAULT_DWS_URL) or DEFAULT_DWS_URL).strip().rstrip("/")
+    return f"{base}/{SITE_NAME}/"
+
+
+def _sync_site():
+    """Install/update the RomM static site into decky-web-server."""
+    src = _site_source_dir()
+    html = _read_text(os.path.join(src, "romm.html"))
+    css = _read_text(os.path.join(src, "romm.css"))
+    js = _read_text(os.path.join(src, "romm.js"))
+    config = _romm_config()
+
+    _dws_request("create_site", site=SITE_NAME)
+    for name, content in (
+        ("index.html", html),
+        ("romm.html", html),
+        ("romm.css", css),
+        ("romm.js", js),
+        ("config.json", json.dumps(config)),
+    ):
+        _dws_request("write_file", site=SITE_NAME, path=name, content=content)
+    return True
+
+
+def _sync_config():
+    """Update only config.json on the web server."""
+    config = _romm_config()
+    _dws_request("create_site", site=SITE_NAME)
+    _dws_request("write_file", site=SITE_NAME, path="config.json", content=json.dumps(config))
+    return True
+
+
+async def _ensure_site_installed():
+    # decky-web-server may start around the same time; retry briefly.
+    last_err = None
+    for _ in range(10):
+        try:
+            _sync_site()
+            decky_plugin.logger.info(f"RomM site installed at {_site_url()}")
+            return
+        except Exception as e:
+            last_err = e
+            await asyncio.sleep(2)
+    decky_plugin.logger.error(f"Failed to install RomM site into decky-web-server: {last_err}")
+
+
 class Plugin:
-    def _romm_config(self):
-        return {
-            "url": (settingManagers["romm"].getSetting("url", "") or "").strip(),
-            "name": (settingManagers["romm"].getSetting("name", "RomM") or "RomM").strip() or "RomM",
-        }
-
-    def _site_url(self):
-        base = (settingManagers["settings"].getSetting("web_server_url", DEFAULT_DWS_URL) or DEFAULT_DWS_URL).strip().rstrip("/")
-        return f"{base}/{SITE_NAME}/"
-
-    def _sync_site(self):
-        """Install/update the RomM static site into decky-web-server."""
-        src = _site_source_dir()
-        html = _read_text(os.path.join(src, "romm.html"))
-        css = _read_text(os.path.join(src, "romm.css"))
-        js = _read_text(os.path.join(src, "romm.js"))
-        config = self._romm_config()
-
-        _dws_request("create_site", site=SITE_NAME)
-        for name, content in (
-            ("index.html", html),
-            ("romm.html", html),
-            ("romm.css", css),
-            ("romm.js", js),
-            ("config.json", json.dumps(config)),
-        ):
-            _dws_request("write_file", site=SITE_NAME, path=name, content=content)
-        return True
-
-    def _sync_config(self):
-        """Update only config.json on the web server."""
-        config = self._romm_config()
-        _dws_request("create_site", site=SITE_NAME)
-        _dws_request("write_file", site=SITE_NAME, path="config.json", content=json.dumps(config))
-        return True
-
-    async def _ensure_site_installed(self):
-        # decky-web-server may start around the same time; retry briefly.
-        last_err = None
-        for _ in range(10):
-            try:
-                self._sync_site()
-                decky_plugin.logger.info(f"RomM site installed at {self._site_url()}")
-                return
-            except Exception as e:
-                last_err = e
-                await asyncio.sleep(2)
-        decky_plugin.logger.error(f"Failed to install RomM site into decky-web-server: {last_err}")
-
     async def _main(self):
         decky_plugin.logger.info("Starting Decky RomM plugin")
         try:
-            await self._ensure_site_installed()
+            await _ensure_site_installed()
         except Exception as e:
             decky_plugin.logger.error(f"RomM site setup failed: {e}")
 
@@ -111,12 +116,12 @@ class Plugin:
 
     async def get_config(self):
         """Return the RomM configuration (url, name) and site url."""
-        cfg = self._romm_config()
-        return {**cfg, "site_url": self._site_url()}
+        cfg = _romm_config()
+        return {**cfg, "site_url": _site_url()}
 
     async def get_romm_url(self):
         """Return the configured RomM server URL."""
-        return {"url": self._romm_config()["url"]}
+        return {"url": _romm_config()["url"]}
 
     async def set_romm_url(self, url="", name="RomM"):
         """Set the RomM server URL (and optional display name)."""
@@ -126,7 +131,7 @@ class Plugin:
         settingManagers["romm"].setSetting("name", name)
         settingManagers["romm"].save_settings()
         try:
-            self._sync_config()
+            _sync_config()
         except Exception as e:
             decky_plugin.logger.error(f"Failed to sync RomM config to web server: {e}")
             return {"success": True, "url": url, "name": name, "warning": "Saved locally but could not update web server"}
@@ -134,13 +139,13 @@ class Plugin:
 
     async def get_site_url(self):
         """Return the RomM site URL served by decky-web-server."""
-        return {"url": self._site_url()}
+        return {"url": _site_url()}
 
     async def sync_site(self):
         """Reinstall/update the RomM static site files into decky-web-server."""
         try:
-            self._sync_site()
-            return {"success": True, "url": self._site_url()}
+            _sync_site()
+            return {"success": True, "url": _site_url()}
         except Exception as e:
             return {"success": False, "error": str(e)}
 
