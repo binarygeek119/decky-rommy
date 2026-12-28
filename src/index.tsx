@@ -42,11 +42,16 @@ const Content: VFC<{ serverAPI: ServerAPI }> = ({ serverAPI }) => {
       url: url.trim(),
       name: (name || "RomM").trim(),
     });
-    if (res.success && (res.result as any)?.success) {
-      setStatus((res.result as any)?.warning || "Saved.");
-      await refresh();
+    if (res.success) {
+      const r = (res.result as any) || {};
+      if (r.success === false) {
+        setStatus(r.error || "Failed to save.");
+      } else {
+        setStatus(r.warning || "Saved.");
+        await refresh();
+      }
     } else {
-      setStatus((res.result as any)?.error || "Failed to save.");
+      setStatus(((res.result as any)?.error) || "Failed to save.");
     }
   };
 

@@ -127,6 +127,7 @@ class Plugin:
         """Set the RomM server URL (and optional display name)."""
         url = (url or "").strip()
         name = (name or "RomM").strip() or "RomM"
+        decky_plugin.logger.info(f"Saving RomM config url={url!r} name={name!r}")
         settingManagers["romm"].setSetting("url", url)
         settingManagers["romm"].setSetting("name", name)
         settingManagers["romm"].save_settings()
