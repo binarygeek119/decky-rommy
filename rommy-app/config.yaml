@@ -1,0 +1,120 @@
+romm:
+  base_url: 
+  api_key: ''
+  username: ''
+  password: ''
+  timeout_seconds: 30.0
+  has_api_key: ''
+library:
+  root: roms
+  overwrite: false
+  ps2_rename_opl: true
+  ps2_gameids_path: ./resources/ps2_gameids.txt
+  roms_root: roms
+downloads:
+  max_concurrent: 2
+  conversion_enabled: false
+  default_format: ''
+  auto_select_default_format: false
+  system_formats: {}
+server:
+  host: 0.0.0.0
+  port: 8080
+  plugin_api_key: ''
+ui:
+  featured_count: 15
+retroachievements:
+  api_key: ''
+  username: ''
+  base_url: https://retroachievements.org/API
+  enabled: true
+bios:
+  main_dir: /home/deck/bios
+  manifest_path: ./bios_manifest.yaml
+  source_dir: ''
+  emudeck:
+    enabled: false
+    root: ''
+    path: Emulation/bios
+  retrodeck:
+    enabled: true
+    root: 
+    path: bios
+  retroarch:
+    enabled: false
+    root: ''
+    path: retroarch/system
+  launchbox_linux:
+    enabled: false
+    root: ''
+    path: launchbox/bios
+  custom:
+    enabled: false
+    root: ''
+    path: ''
+  targets:
+    emudeck:
+      enabled: false
+      root: ''
+      path: Emulation/bios
+    retrodeck:
+      enabled: true
+      root: 
+      path: bios
+    retroarch:
+      enabled: false
+      root: ''
+      path: retroarch/system
+    launchbox_linux:
+      enabled: false
+      root: ''
+      path: launchbox/bios
+    custom:
+      enabled: false
+      root: ''
+      path: ''
+saves:
+  main_dir: ''
+  default_target: retroarch
+  emudeck:
+    enabled: false
+    root: ''
+    path: Emulation/saves
+  retrodeck:
+    enabled: true
+    root: 
+    path: retrodeck/saves
+  retroarch:
+    enabled: false
+    root: 
+    path: retroarch/saves
+  launchbox_linux:
+    enabled: false
+    root: ''
+    path: launchbox/saves
+  custom:
+    enabled: false
+    root: ''
+    path: ''
+  targets:
+    emudeck:
+      enabled: false
+      root: ''
+      path: Emulation/saves
+    retrodeck:
+      enabled: true
+      root: 
+      path: retrodeck/saves
+    retroarch:
+      enabled: false
+      root: 
+      path: retroarch/saves
+    launchbox_linux:
+      enabled: false
+      root: ''
+      path: launchbox/saves
+    custom:
+      enabled: false
+      root: ''
+      path: ''
+data_dir: ./data

@@ -1,6 +1,6 @@
 {
   "name": "decky-rommy",
-  "version": "0.1.2",
+  "version": "0.1.38",
   "description": "Decky plugin for RomM - browse and manage your ROM library from Steam Deck",
   "scripts": {
     "build": "shx rm -rf dist && rollup -c",

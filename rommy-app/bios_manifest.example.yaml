@@ -1,0 +1,19 @@
+# Local/user-provided BIOS manifest. Rommy does NOT bundle copyrighted BIOS files.
+# Point `bios.manifest_path` at this file (or your own) and set `bios.source_dir` to the folder containing the files.
+items:
+  - id: ps2
+    name: PlayStation 2 BIOS (user-provided)
+    system: ps2
+    required: true
+    notes: "Place your legally obtained BIOS files in source_dir"
+    files:
+      - filename: SCPH-70012_USA_200.BIN
+        source_path: ps2/SCPH-70012_USA_200.BIN
+        sha1: ""
+  - id: retroarch-common
+    name: RetroArch common files (user-provided)
+    system: retroarch
+    required: false
+    files:
+      - filename: example.bin
+        source_path: retroarch/system/example.bin

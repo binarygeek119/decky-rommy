@@ -59,22 +59,4 @@ async function loadConfig() {
   }
 }
 
-function pollGamepad() {
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-  for (const gp of pads) {
-    if (!gp) continue;
-    if (gp.buttons?.[6]?.pressed) window.scrollBy({ top: -20, behavior: 'auto' }); // L2
-    if (gp.buttons?.[7]?.pressed) window.scrollBy({ top: 20, behavior: 'auto' });  // R2
-    if (gp.buttons?.[4]?.pressed) window.scrollBy({ top: -20, behavior: 'auto' }); // L1
-    if (gp.buttons?.[5]?.pressed) window.scrollBy({ top: 20, behavior: 'auto' });  // R1
-  }
-  requestAnimationFrame(pollGamepad);
-}
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'PageUp') { e.preventDefault(); window.scrollBy({ top: -300, behavior: 'smooth' }); }
-  if (e.key === 'PageDown') { e.preventDefault(); window.scrollBy({ top: 300, behavior: 'smooth' }); }
-});
-
 loadConfig();
-requestAnimationFrame(pollGamepad);

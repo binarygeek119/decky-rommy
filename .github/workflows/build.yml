@@ -54,6 +54,7 @@ jobs:
           cp -r dist package/decky-rommy/dist
           cp package.json plugin.json main.py settings.py package/decky-rommy/
           cp -r romm package/decky-rommy/romm
+          [ -d rommy-app ] && cp -r rommy-app package/decky-rommy/rommy-app || true
           [ -f README.md ] && cp README.md package/decky-rommy/ || true
           [ -f LICENSE ] && cp LICENSE package/decky-rommy/ || true
           [ -d assets ] && cp -r assets package/decky-rommy/assets || true

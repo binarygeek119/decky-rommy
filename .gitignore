@@ -4,3 +4,8 @@ __pycache__/
 node_modules/
 dist/
 out/
+
+# local
+rommy-app/icons/
+rommy-app/data/
+rommy-app/.venv/

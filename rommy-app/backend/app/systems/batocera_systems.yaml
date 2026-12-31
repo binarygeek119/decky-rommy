@@ -1,0 +1,187 @@
+# Canonical Batocera /userdata/roms/<shortname> folders and RomM slug aliases.
+# `batocera` is the folder name. `aliases` are matched (case-insensitively) against RomM platform slug/name.
+systems:
+  # Nintendo
+  nes: {batocera: nes, aliases: [nes, famicom, nintendo-entertainment-system]}
+  fds: {batocera: fds, aliases: [fds, family-computer-disk-system, famicom-disk-system]}
+  snes: {batocera: snes, aliases: [snes, super-nintendo, super-nintendo-entertainment-system, super-famicom]}
+  snes-msu1: {batocera: snes-msu1, aliases: [snes-msu1, snes-msu]}
+  sfc: {batocera: sfc, aliases: [sfc]}
+  sufami: {batocera: sufami, aliases: [sufami, sufami-turbo]}
+  satellaview: {batocera: satellaview, aliases: [satellaview, bs-x]}
+  n64: {batocera: n64, aliases: [n64, nintendo-64]}
+  n64dd: {batocera: n64dd, aliases: [n64dd, nintendo-64dd, 64dd]}
+  gamecube: {batocera: gamecube, aliases: [gamecube, ngc, nintendo-gamecube, gc]}
+  wii: {batocera: wii, aliases: [wii, nintendo-wii]}
+  wiiu: {batocera: wiiu, aliases: [wiiu, wii-u, nintendo-wii-u]}
+  switch: {batocera: switch, aliases: [switch, nintendo-switch]}
+  gb: {batocera: gb, aliases: [gb, game-boy]}
+  gbc: {batocera: gbc, aliases: [gbc, game-boy-color]}
+  gba: {batocera: gba, aliases: [gba, game-boy-advance]}
+  nds: {batocera: nds, aliases: [nds, nintendo-ds, ds]}
+  3ds: {batocera: 3ds, aliases: [3ds, nintendo-3ds]}
+  virtualboy: {batocera: virtualboy, aliases: [virtualboy, virtual-boy]}
+  pokemini: {batocera: pokemini, aliases: [pokemini, pokemon-mini]}
+  gameandwatch: {batocera: gameandwatch, aliases: [gameandwatch, game-and-watch, g-w]}
+
+  # Sega
+  mastersystem: {batocera: mastersystem, aliases: [mastersystem, master-system, sms, sega-master-system]}
+  megadrive: {batocera: megadrive, aliases: [megadrive, mega-drive, genesis, genesis-slash-megadrive, sega-genesis, sega-mega-drive]}
+  megadrive-msu: {batocera: megadrive-msu, aliases: [megadrive-msu, genesis-msu, msu-md]}
+  sg-1000: {batocera: sg-1000, aliases: [sg-1000, sg1000, sega-sg-1000]}
+  gamegear: {batocera: gamegear, aliases: [gamegear, game-gear, gg, sega-game-gear]}
+  sega32x: {batocera: sega32x, aliases: [sega32x, sega-32x, 32x]}
+  segacd: {batocera: segacd, aliases: [segacd, sega-cd, mega-cd, sega-mega-cd]}
+  saturn: {batocera: saturn, aliases: [saturn, sega-saturn]}
+  dreamcast: {batocera: dreamcast, aliases: [dreamcast, dc, sega-dreamcast]}
+  pico: {batocera: pico, aliases: [pico, sega-pico]}
+  stv: {batocera: stv, aliases: [stv, sega-titan-video]}
+
+  # Sony
+  psx: {batocera: psx, aliases: [psx, ps1, ps, playstation, sony-playstation]}
+  ps2: {batocera: ps2, aliases: [ps2, playstation-2, sony-playstation-2]}
+  ps3: {batocera: ps3, aliases: [ps3, playstation-3, sony-playstation-3]}
+  psp: {batocera: psp, aliases: [psp, playstation-portable, sony-psp]}
+  psvita: {batocera: psvita, aliases: [psvita, ps-vita, vita, playstation-vita]}
+  pspminis: {batocera: pspminis, aliases: [pspminis, psp-minis]}
+
+  # Atari
+  atari2600: {batocera: atari2600, aliases: [atari2600, atari-2600, 2600]}
+  atari5200: {batocera: atari5200, aliases: [atari5200, atari-5200, 5200]}
+  atari7800: {batocera: atari7800, aliases: [atari7800, atari-7800, 7800]}
+  atari800: {batocera: atari800, aliases: [atari800, atari-8-bit, atari-800]}
+  atarixegs: {batocera: atarixegs, aliases: [atarixegs, atari-xegs, xegs]}
+  atarist: {batocera: atarist, aliases: [atarist, atari-st, st]}
+  atarist-ste: {batocera: atarist-ste, aliases: [atarist-ste, atari-ste]}
+  atarilynx: {batocera: atarilynx, aliases: [atarilynx, atari-lynx, lynx]}
+  atarijaguar: {batocera: atarijaguar, aliases: [atarijaguar, atari-jaguar, jaguar]}
+  atarijaguarcd: {batocera: atarijaguarcd, aliases: [atarijaguarcd, atari-jaguar-cd, jaguar-cd]}
+  apfm1000: {batocera: apfm1000, aliases: [apfm1000, apf-m1000]}
+
+  # NEC / SNK
+  pcengine: {batocera: pcengine, aliases: [pcengine, pc-engine, turbografx-16, turbografx16, tg16, pce]}
+  pcenginecd: {batocera: pcenginecd, aliases: [pcenginecd, pc-engine-cd, turbografx-cd, tgcd, pcecd]}
+  supergrafx: {batocera: supergrafx, aliases: [supergrafx, supergrafx-16, pc-engine-supergrafx]}
+  pcfx: {batocera: pcfx, aliases: [pcfx, pc-fx]}
+  pc88: {batocera: pc88, aliases: [pc88, pc-8800, nec-pc-8801]}
+  pc98: {batocera: pc98, aliases: [pc98, pc-9800, nec-pc-9801]}
+  neogeo: {batocera: neogeo, aliases: [neogeo, neo-geo, neo-geo-aes, neo-geo-mvs]}
+  neogeocd: {batocera: neogeocd, aliases: [neogeocd, neo-geo-cd]}
+  neogeopocket: {batocera: neogeopocket, aliases: [neogeopocket, neo-geo-pocket, ngp]}
+  neogeopocketcolor: {batocera: neogeopocketcolor, aliases: [neogeopocketcolor, neo-geo-pocket-color, ngpc]}
+
+  # Microsoft / home computers
+  msx1: {batocera: msx1, aliases: [msx1, msx]}
+  msx2: {batocera: msx2, aliases: [msx2]}
+  msxturbor: {batocera: msxturbor, aliases: [msxturbor, msx-turbo-r]}
+  xbox: {batocera: xbox, aliases: [xbox, microsoft-xbox]}
+  xbox360: {batocera: xbox360, aliases: [xbox360, xbox-360, microsoft-xbox-360]}
+  dos: {batocera: dos, aliases: [dos, pc-dos, ms-dos]}
+  windows: {batocera: windows, aliases: [windows, pc-windows, win]}
+  scummvm: {batocera: scummvm, aliases: [scummvm]}
+  apple2: {batocera: apple2, aliases: [apple2, apple-ii, apple-2]}
+  apple2gs: {batocera: apple2gs, aliases: [apple2gs, apple-iigs]}
+  macintosh: {batocera: macintosh, aliases: [macintosh, mac, classic-mac]}
+  macii: {batocera: macii, aliases: [macii, mac-ii]}
+  x68000: {batocera: x68000, aliases: [x68000, sharp-x68000]}
+  fm7: {batocera: fm7, aliases: [fm7, fm-7, fujitsu-fm-7]}
+  x1: {batocera: x1, aliases: [x1, sharp-x1]}
+  mz: {batocera: mz, aliases: [mz, sharp-mz]}
+
+  # Commodore
+  c64: {batocera: c64, aliases: [c64, commodore-64, commodore-c64]}
+  c128: {batocera: c128, aliases: [c128, commodore-128]}
+  c16: {batocera: c16, aliases: [c16, commodore-16]}
+  plus4: {batocera: plus4, aliases: [plus4, commodore-plus-4, plus-4]}
+  vic20: {batocera: vic20, aliases: [vic20, vic-20, commodore-vic-20]}
+  pet: {batocera: pet, aliases: [pet, commodore-pet]}
+  amiga: {batocera: amiga, aliases: [amiga, commodore-amiga]}
+  amigacd32: {batocera: amigacd32, aliases: [amigacd32, amiga-cd32, cd32]}
+  amigacdtv: {batocera: amigacdtv, aliases: [amigacdtv, amiga-cdtv, cdtv]}
+
+  # Sinclair / Amstrad / Acorn
+  zxspectrum: {batocera: zxspectrum, aliases: [zxspectrum, zx-spectrum, spectrum]}
+  zx81: {batocera: zx81, aliases: [zx81, zx-81]}
+  zxnext: {batocera: zxnext, aliases: [zxnext, zx-spectrum-next]}
+  amstradcpc: {batocera: amstradcpc, aliases: [amstradcpc, amstrad-cpc, cpc]}
+  gx4000: {batocera: gx4000, aliases: [gx4000, amstrad-gx4000]}
+  bbc: {batocera: bbc, aliases: [bbc, bbc-micro, bbcmicro]}
+  acorn: {batocera: acorn, aliases: [acorn]}
+  archimedes: {batocera: archimedes, aliases: [archimedes, acorn-archimedes]}
+  electron: {batocera: electron, aliases: [electron, acorn-electron]}
+
+  # Other
+  colecovision: {batocera: colecovision, aliases: [colecovision, coleco-vision]}
+  intellivision: {batocera: intellivision, aliases: [intellivision]}
+  vectrex: {batocera: vectrex, aliases: [vectrex]}
+  odyssey2: {batocera: odyssey2, aliases: [odyssey2, odyssey-2, videopac, magnavox-odyssey-2]}
+  wonderswan: {batocera: wonderswan, aliases: [wonderswan, wonder-swan, ws]}
+  wonderswancolor: {batocera: wonderswancolor, aliases: [wonderswancolor, wonder-swan-color, wsc]}
+  gamecom: {batocera: gamecom, aliases: [gamecom, game-com]}
+  gamate: {batocera: gamate, aliases: [gamate]}
+  megaduck: {batocera: megaduck, aliases: [megaduck, mega-duck, cougar-boy]}
+  supervision: {batocera: supervision, aliases: [supervision, watara-supervision]}
+  arduboy: {batocera: arduboy, aliases: [arduboy]}
+  gp32: {batocera: gp32, aliases: [gp32]}
+  gp2x: {batocera: gp2x, aliases: [gp2x]}
+  pippin: {batocera: pippin, aliases: [pippin, apple-pippin]}
+  playdia: {batocera: playdia, aliases: [playdia]}
+  casio: {batocera: casio, aliases: [casio, casio-loopy]}
+  loopy: {batocera: loopy, aliases: [loopy, casio-loopy]}
+  thomson: {batocera: thomson, aliases: [thomson, thomson-mo-to]}
+  mo5: {batocera: mo5, aliases: [mo5, thomson-mo5]}
+  to7: {batocera: to7, aliases: [to7, thomson-to7]}
+  to8: {batocera: to8, aliases: [to8, thomson-to8]}
+  oric: {batocera: oric, aliases: [oric, oric-atmos, oric-1]}
+  ti99: {batocera: ti99, aliases: [ti99, ti-99, ti-99-4a]}
+  trs-80: {batocera: trs-80, aliases: [trs-80, trs80, tandy-trs-80]}
+
+  # Arcade
+  arcade: {batocera: arcade, aliases: [arcade]}
+  mame: {batocera: mame, aliases: [mame]}
+  mame078plus: {batocera: mame078plus, aliases: [mame078plus, mame-078]}
+  mame0139plus: {batocera: mame0139plus, aliases: [mame0139plus, mame-139]}
+  fbneo: {batocera: fbneo, aliases: [fbneo, finalburn-neo, final-burn-neo]}
+  fba: {batocera: fba, aliases: [fba, finalburn-alpha]}
+  fbalpha2012: {batocera: fbalpha2012, aliases: [fbalpha2012]}
+  cps1: {batocera: cps1, aliases: [cps1, cps-1, capcom-play-system]}
+  cps2: {batocera: cps2, aliases: [cps2, cps-2]}
+  cps3: {batocera: cps3, aliases: [cps3, cps-3]}
+  pgm: {batocera: pgm, aliases: [pgm, poly-game-master]}
+  pgm2: {batocera: pgm2, aliases: [pgm2]}
+  daphne: {batocera: daphne, aliases: [daphne]}
+  singe: {batocera: singe, aliases: [singe]}
+  hypseus: {batocera: hypseus, aliases: [hypseus]}
+  model2: {batocera: model2, aliases: [model2, sega-model-2]}
+  model3: {batocera: model3, aliases: [model3, sega-model-3]}
+  naomi: {batocera: naomi, aliases: [naomi, sega-naomi]}
+  naomi2: {batocera: naomi2, aliases: [naomi2, sega-naomi-2]}
+  atomiswave: {batocera: atomiswave, aliases: [atomiswave, sammy-atomiswave]}
+  triforce: {batocera: triforce, aliases: [triforce, sega-triforce]}
+  chihiro: {batocera: chihiro, aliases: [chihiro, sega-chihiro]}
+  hikaru: {batocera: hikaru, aliases: [hikaru, sega-hikaru]}
+
+  # Engines / ports / fantasy
+  ports: {batocera: ports, aliases: [ports]}
+  easyrpg: {batocera: easyrpg, aliases: [easyrpg]}
+  renpy: {batocera: renpy, aliases: [renpy]}
+  solarus: {batocera: solarus, aliases: [solarus]}
+  openbor: {batocera: openbor, aliases: [openbor]}
+  doom: {batocera: doom, aliases: [doom, prboom, gzdoom]}
+  gzdoom: {batocera: gzdoom, aliases: [gzdoom]}
+  prboom: {batocera: prboom, aliases: [prboom]}
+  quake: {batocera: quake, aliases: [quake]}
+  quake2: {batocera: quake2, aliases: [quake-2, quake2]}
+  quake3: {batocera: quake3, aliases: [quake-3, quake3]}
+  tyrquake: {batocera: tyrquake, aliases: [tyrquake]}
+  dhewm3: {batocera: dhewm3, aliases: [dhewm3]}
+  duke3d: {batocera: duke3d, aliases: [duke3d, duke-nukem-3d]}
+  dinothawr: {batocera: dinothawr, aliases: [dinothawr]}
+  mrboom: {batocera: mrboom, aliases: [mrboom]}
+  cavestory: {batocera: cavestory, aliases: [cavestory, cave-story]}
+  nuked-sc55: {batocera: nuked-sc55, aliases: [nuked-sc55]}
+  pico-8: {batocera: pico-8, aliases: [pico-8, pico8]}
+  tic80: {batocera: tic80, aliases: [tic80, tic-80]}
+  lowresnx: {batocera: lowresnx, aliases: [lowresnx, lowres-nx]}
+  wasm4: {batocera: wasm4, aliases: [wasm4, wasm-4]}
+  vircon32: {batocera: vircon32, aliases: [vircon32]}
