@@ -339,7 +339,7 @@ export default definePlugin((serverApi: ServerAPI) => {
   })();
 
   return {
-    title: <div className={staticClasses.Title}>Rommy v0.1.38</div>,
+    title: <div className={staticClasses.Title}>Rommy v0.1.39</div>,
     content: <Content serverAPI={serverApi} />,
     icon: <FaGamepad />,
     onDismount() {

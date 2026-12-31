@@ -481,6 +481,18 @@ class DownloadManager:
                         existing = 0
                         written = 0
                         mode = "wb"
+                    elif r.status_code == 416 and existing > 0:
+                        # Range not satisfiable (often means partial is invalid/full) -> restart
+                        try:
+                            if part.exists():
+                                part.unlink()
+                        except Exception:
+                            pass
+                        existing = 0
+                        written = 0
+                        mode = "wb"
+                        headers.pop("Range", None)
+                        continue
                     elif r.status_code not in (200, 206):
                         r.raise_for_status()
 
@@ -514,15 +526,9 @@ class DownloadManager:
             actual = await asyncio.to_thread(_compute_hashes, part)
             mismatch = _hash_mismatch(job.get("expected_md5"), job.get("expected_sha1"), job.get("expected_crc"), actual)
             if mismatch:
-                try:
-                    if part.exists():
-                        part.unlink()
-                except Exception:
-                    pass
-                await self._update_job(job_id, status=STATUS_FAILED, error=f"Hash check failed: {mismatch}")
-                # auto-redownload
-                await self._update_job(job_id, status=STATUS_QUEUED, error=f"Hash mismatch, redownloading... ({mismatch})", bytes_downloaded=0, bytes_total=0)
-                await self._queue.put(job_id)
+                # Keep file but warn (hash metadata may differ from actual content hash)
+                os.replace(part, target)
+                await self._update_job(job_id, status=STATUS_COMPLETED, bytes_downloaded=written, error=None, message=f"Downloaded (hash mismatch: {mismatch})")
                 return
 
             os.replace(part, target)

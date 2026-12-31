@@ -21,6 +21,32 @@ function useAsync<T>(fn: () => Promise<T>, deps: any[]) {
   return { data, loading, error, setData }
 }
 
+
+function SimpleSelect({ value, onChange, options, className='', style }: { value:any, onChange:(v:any)=>void, options:{value:any,label:string}[], className?:string, style?:any }) {
+  const [open, setOpen] = useState(false)
+  const current = options.find(o => String(o.value) === String(value))
+  const label = current?.label ?? options[0]?.label ?? 'Select'
+  return (
+    <div className={`simple-select ${className}`} style={{ position:'relative', ...(style||{}) }}>
+      <button type="button" className="simple-select-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(true) }}>
+        <span className="simple-select-label">{label}</span>
+        <span className="simple-select-caret">▾</span>
+      </button>
+      {open && (
+        <div className="simple-select-overlay" onClick={() => setOpen(false)} style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.6)', zIndex:99999, display:'flex', alignItems:'center', justifyContent:'center', padding:'20px'}}>
+          <div className="simple-select-modal" onClick={(e)=>e.stopPropagation()} style={{width:'min(520px, 95vw)', maxHeight:'70vh', overflow:'auto', background:'#1b2838', border:'1px solid #2a475e', borderRadius:'6px', boxShadow:'0 10px 30px rgba(0,0,0,0.6)'}}>
+            <div style={{padding:'12px 14px', borderBottom:'1px solid #2a475e', color:'#fff', fontWeight:700}}>Select</div>
+            {options.map(o => (
+              <button type="button" key={String(o.value)} className={`simple-select-item ${String(o.value)===String(value)?'active':''}`} style={{display:'block', width:'100%'}} onClick={() => { onChange(o.value); setOpen(false) }}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
 function Layout({ children }: { children: React.ReactNode }) {
   const [q, setQ] = useState('')
   const [searchPlatform, setSearchPlatform] = useState('')
@@ -55,10 +81,12 @@ function Layout({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="topbar-right">
             <form className="search search-bar" onSubmit={(e) => { e.preventDefault(); if (q.trim()) { const params = new URLSearchParams(); params.set('q', q.trim()); if (searchPlatform) params.set('platform_id', searchPlatform); nav(`/search?${params.toString()}`) } }}>
-              <select className="search-system" value={searchPlatform} onChange={e => setSearchPlatform(e.target.value)}>
-                <option value="">All Systems</option>
-                {plats.map((p:any)=>(<option key={p.id} value={String(p.id)}>{platformName(p)}</option>))}
-              </select>
+              <SimpleSelect
+                className="search-system"
+                value={searchPlatform}
+                onChange={(v:any) => setSearchPlatform(String(v))}
+                options={[{value:'', label:'All Systems'}, ...plats.map((p:any)=>({ value:String(p.id), label: platformName(p) }))]}
+              />
               <input value={q} onChange={e => setQ(e.target.value)} placeholder="search games..." />
               <button type="submit" className="search-btn" aria-label="Search">🔍</button>
             </form>
@@ -356,18 +384,9 @@ function PlatformPage() {
         <h1 className="page-title">{platform ? platformName(platform) : 'Platform'}</h1>
         <div className="muted">{platform?.batocera_folder ? <>Folder: <code>{platform.batocera_folder}</code></> : null} {items.length ? ` · ${items.length} games loaded` : ''}{qParam ? <> · filter: <code>{qParam}</code> <Link to={`/platform/${id}`} style={{marginLeft:8}}>Clear</Link></> : null}</div>
         <div style={{display:'flex', gap:8, marginTop:10, flexWrap:'wrap'}}>
-          <select value={genre} onChange={e=>setGenre(e.target.value)} className="search-system" style={{maxWidth:220}}>
-            <option value="">All genres</option>
-            {['Shooter','FPS','Action','Adventure','RPG','Sports','Racing','Puzzle','Platform','Fighting','Strategy','Simulation'].concat(allGenres).filter((v,i,a)=>a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i).map(g=><option key={g} value={g}>{g}</option>)}
-          </select>
-          <select value={series} onChange={e=>setSeries(e.target.value)} className="search-system" style={{maxWidth:220}}>
-            <option value="">All series</option>
-            {allSeries.map(g=><option key={g} value={g}>{g}</option>)}
-          </select>
-          <select value={company} onChange={e=>setCompany(e.target.value)} className="search-system" style={{maxWidth:220}}>
-            <option value="">All companies</option>
-            {allCompanies.map(g=><option key={g} value={g}>{g}</option>)}
-          </select>
+          <SimpleSelect value={genre} onChange={(v:any)=>setGenre(String(v))} className="search-system" style={{maxWidth:220}} options={[{value:'',label:'All genres'}, ...['Shooter','FPS','Action','Adventure','RPG','Sports','Racing','Puzzle','Platform','Fighting','Strategy','Simulation'].concat(allGenres).filter((v,i,a)=>a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i).map(g=>({value:g,label:g}))]} />
+          <SimpleSelect value={series} onChange={(v:any)=>setSeries(String(v))} className="search-system" style={{maxWidth:220}} options={[{value:'',label:'All series'}, ...allSeries.map(g=>({value:g,label:g}))]} />
+          <SimpleSelect value={company} onChange={(v:any)=>setCompany(String(v))} className="search-system" style={{maxWidth:220}} options={[{value:'',label:'All companies'}, ...allCompanies.map(g=>({value:g,label:g}))]} />
         </div>
       </div>
       <div style={{display:'flex', gap:4, flexWrap:'wrap', justifyContent:'flex-end', maxWidth:420}}>
@@ -516,7 +535,7 @@ function GameDetail() {
               </div>
             )}
             {showFormatPicker && Array.isArray((rom as any).download_formats) && (rom as any).download_formats.length > 0 && (
-              <div className="format-picker"><div className="muted" style={{fontSize:12, marginBottom:8}}>Select download format</div><select className="search-system" style={{width:'100%', maxWidth:'none', marginBottom:10}} value={downloadFormat} onChange={e=>setDownloadFormat(e.target.value)}><option value="">Original</option>{(rom as any).download_formats.map((f:string)=>(<option key={f} value={f}>{f}</option>))}</select><div style={{display:'flex', gap:8}}><button className="btn btn-primary btn-small" onClick={()=>queueDownload(downloadFormat||undefined)} disabled={busy}>Download</button><button className="btn btn-secondary btn-small" onClick={()=>setShowFormatPicker(false)}>Cancel</button></div></div>
+              <div className="format-picker"><div className="muted" style={{fontSize:12, marginBottom:8}}>Select download format</div><SimpleSelect className="search-system" style={{width:'100%', maxWidth:'none', marginBottom:10}} value={downloadFormat} onChange={(v:any)=>setDownloadFormat(String(v))} options={[{value:'', label:'Original'}, ...(((rom as any).download_formats||[]).map((f:string)=>({value:f,label:f})))]} /><div style={{display:'flex', gap:8}}><button className="btn btn-primary btn-small" onClick={()=>queueDownload(downloadFormat||undefined)} disabled={busy}>Download</button><button className="btn btn-secondary btn-small" onClick={()=>setShowFormatPicker(false)}>Cancel</button></div></div>
             )}
             {msg && <div className="buy-msg">{msg} {msg.startsWith('Download queued') ? <Link to="/downloads">Open Downloads</Link> : null}</div>}
           </div>
