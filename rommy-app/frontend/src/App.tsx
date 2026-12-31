@@ -388,6 +388,7 @@ function GameDetail() {
   const { data: rom, loading, error } = useAsync(() => api.rom(Number(id)), [id])
   const cfg = useAsync(() => api.config(), [])
   const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<string | null>(null)
+  const [confirmDelete, setConfirmDelete] = useState(false)
   const [local, setLocal] = useState<any>(null); const [ra, setRa] = useState<any>(null)
   const [similar, setSimilar] = useState<any[]>([]); const [recommended, setRecommended] = useState<any[]>([])
   const [romSaves, setRomSaves] = useState<any[]>([])
@@ -395,7 +396,14 @@ function GameDetail() {
   const [downloadFormat, setDownloadFormat] = useState(''); const [showFormatPicker, setShowFormatPicker] = useState(false)
   useEffect(() => { setActiveShot(0); setShowVideo(true); setAchPage(0) }, [rom?.id])
   useEffect(() => { if (rom?.id) pushRecentlyViewed(rom) }, [rom?.id])
-  useEffect(() => { if (!rom?.id) return; api.localStatus(rom.id).then(setLocal).catch(()=>setLocal(null)) }, [rom?.id, msg])
+  useEffect(() => {
+    if (!rom?.id) return
+    let alive = true
+    const load = () => api.localStatus(rom.id).then((st)=>{ if(alive) setLocal(st) }).catch(()=>{ if(alive) setLocal(null) })
+    load()
+    const t = setInterval(load, 3000)
+    return () => { alive = false; clearInterval(t) }
+  }, [rom?.id, msg])
   useEffect(() => { if (!rom?.id) return; api.romRa(rom.id).then(setRa).catch(()=>setRa(null)) }, [rom?.id])
   useEffect(() => { if (!rom?.id) return; api.romSaves(rom.id).then((d:any)=>setRomSaves(d?.items||[])).catch(()=>setRomSaves([])) }, [rom?.id])
   useEffect(() => {
@@ -488,7 +496,25 @@ function GameDetail() {
             <div className="buy-title">Download to roms folder</div>
             <div className="buy-sub">Saves to <code>{(rom as any).batocera_folder || 'system'}</code> folder</div>
             {local?.any_exists && <div className="buy-msg" style={{marginBottom:10}}>✓ Already downloaded locally</div>}
-            <div className="buy-actions"><button className="btn btn-primary btn-block" onClick={download} disabled={busy}>{busy ? 'Queuing...' : (local?.any_exists ? 'Download Again' : 'Download')}</button></div>
+            <div className="buy-actions" style={{display:'flex', gap:0, alignItems:'stretch'}}>
+              {local?.any_exists ? (
+                <>
+                  <button className="btn btn-block" disabled style={{background:'#3a3f45', color:'#c7d5e0', cursor:'default', borderTopRightRadius:0, borderBottomRightRadius:0, opacity:1}}>Downloaded</button>
+                  <button className="btn" title="Delete ROM" style={{background:'#8b2e2e', color:'#fff', borderTopLeftRadius:0, borderBottomLeftRadius:0, minWidth:44, padding:'0 12px'}} onClick={()=>setConfirmDelete(true)}>🗑</button>
+                </>
+              ) : (
+                <button className="btn btn-primary btn-block" onClick={download} disabled={busy}>{busy ? 'Queuing...' : 'Download'}</button>
+              )}
+            </div>
+            {confirmDelete && local?.any_exists && (
+              <div style={{marginTop:10, padding:'10px', background:'rgba(0,0,0,0.25)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:4}}>
+                <div className="muted" style={{marginBottom:8}}>Delete this downloaded ROM? Are you sure?</div>
+                <div style={{display:'flex', gap:8}}>
+                  <button className="btn btn-small" style={{background:'#8b2e2e', color:'#fff'}} onClick={async()=>{ try{ await api.deleteLocalRom((rom as any).id); setMsg('Deleted local ROM file.'); setConfirmDelete(false); setLocal((prev:any)=>({...(prev||{}), any_exists:false, files:[]})); const st=await api.localStatus((rom as any).id); setLocal(st); } catch(e:any){ setMsg('Error: '+(e.message||e)); setConfirmDelete(false) } }}>Yes</button>
+                  <button className="btn btn-secondary btn-small" onClick={()=>setConfirmDelete(false)}>No</button>
+                </div>
+              </div>
+            )}
             {showFormatPicker && Array.isArray((rom as any).download_formats) && (rom as any).download_formats.length > 0 && (
               <div className="format-picker"><div className="muted" style={{fontSize:12, marginBottom:8}}>Select download format</div><select className="search-system" style={{width:'100%', maxWidth:'none', marginBottom:10}} value={downloadFormat} onChange={e=>setDownloadFormat(e.target.value)}><option value="">Original</option>{(rom as any).download_formats.map((f:string)=>(<option key={f} value={f}>{f}</option>))}</select><div style={{display:'flex', gap:8}}><button className="btn btn-primary btn-small" onClick={()=>queueDownload(downloadFormat||undefined)} disabled={busy}>Download</button><button className="btn btn-secondary btn-small" onClick={()=>setShowFormatPicker(false)}>Cancel</button></div></div>
             )}

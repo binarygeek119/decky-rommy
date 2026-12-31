@@ -69,6 +69,7 @@ export const api = {
   romRa: (id: number | string) => get<any>(`/roms/${id}/ra`),
   downloads: () => get<any>('/downloads'),
   enqueueDownload: (rom_id: number, file_name?: string, format?: string) => post<any>('/downloads', { rom_id, file_name, format }),
+  deleteLocalRom: (rom_id: number | string) => del<any>(`/roms/${rom_id}/local`),
   cancelDownload: (id: number) => del<any>(`/downloads/${id}`),
   clearDownloads: () => del<any>('/downloads'),
   retryDownload: (id: number) => post<any>(`/downloads/${id}/retry`, {}),

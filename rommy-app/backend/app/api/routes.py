@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import httpx
 from pathlib import Path
 from typing import Optional
@@ -904,3 +905,23 @@ async def pair_poll(request: Request, payload: dict = Body(...)):
                     pass
             data["saved"] = True
         return data
+
+
+@router.delete("/roms/{rom_id}/local")
+async def delete_local_rom(rom_id: int, manager: DownloadManager = Depends(get_manager)):
+    """Delete downloaded local files for a ROM (from completed download jobs)."""
+    jobs = await manager.list_jobs(limit=1000)
+    deleted = []
+    for j in jobs:
+        if int(j.get("rom_id") or 0) != int(rom_id):
+            continue
+        if j.get("status") != "completed":
+            continue
+        p = j.get("target_path")
+        if p and os.path.exists(p):
+            try:
+                os.remove(p)
+                deleted.append(p)
+            except Exception:
+                pass
+    return {"ok": True, "deleted": deleted, "count": len(deleted)}
