@@ -1,8 +1,20 @@
 # Decky Rommy
 
+![Rommy interface](readmepics/aied/0.png)
+
 A Decky Loader plugin for Steam Deck that adds a **Rommy** launcher/manager integration to Game Mode.
 
 Rommy is a Steam-store-style web app for browsing a RomM library and downloading ROMs into a Batocera-style folder layout. This plugin makes Rommy easy to open and manage from Decky.
+
+## Screenshot / Sample
+
+[![Rommy sample interface](readmepics/sample.png)](readmepics/sample.png)
+
+More screenshots: [AI-straightened](readmepics/aied/) · [Raw/cropped](readmepics/unaied/)
+
+> **Note:** These images were taken of my ROG Ally with a phone, then run through AI to straighten/crop them. The AI messed them up a bit.  
+> - `readmepics/aied/` = AI-processed pics (single format)  
+> - `readmepics/unaied/` = raw images with just a simple crop
 
 ## Features
 
